@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Edit WACC, explore the syntax tree and generate ARM assembly in your browser with our original TypeScript compiler from 2015.">
+  <meta name="theme-color" content="#f5f3ec">
+  <title>WACC · Compiler playground</title>
+  <link rel="canonical" href="https://wacc.pbio.xyz/">
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="/logo.svg" alt="" width="36" height="36">WACC <small>v0.6.66</small></div>
+    <nav>
+      <a href="https://code.pbio.xyz/">← Projects</a>
+      <a href="https://github.com/paulbalaji/WACC">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Compiler playground<span>.</span></h1>
+        <p>Write WACC and see how our 2015 compiler turns it into ARM assembly.</p>
+      </div>
+      <svg class="diagram" aria-hidden="true" viewBox="0 0 300 94">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M1 10h65v72H1zM13 24h40M13 35h14M33 35h9M21 46h32M21 57h15M42 57h9M13 68h22"/>
+          <path d="M142 17v12l-26 16v11m26-27 26 16v11m-52 0-13 19m13-19 13 19m39-19-13 19m13-19 13 19"/>
+          <path d="M228 13h62v64h-62zM237 23h44v44h-44zM240 6v7m13-7v7m13-7v7m13-7v7m-39 64v7m13-7v7m13-7v7m13-7v7m-58-58h7m-7 13h7m-7 13h7m-7 13h7m62-39h7m-7 13h7m-7 13h7m-7 13h7"/>
+          <path class="signals" d="M67 46h37M181 46h40"/>
+        </g>
+        <g stroke="currentColor" stroke-width="1.5" fill="#ff582d">
+          <circle cx="142" cy="12" r="8"/><circle cx="116" cy="50" r="7"/><circle cx="168" cy="50" r="7"/>
+          <circle cx="103" cy="76" r="5"/><circle cx="129" cy="76" r="5"/><circle cx="155" cy="76" r="5"/><circle cx="181" cy="76" r="5"/>
+        </g>
+        <text x="259" y="50" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="15">ARM</text>
+      </svg>
+    </div>
+
+    <div class="samples" role="group" aria-label="Examples">
+      <span>Examples</span>
+      <button aria-pressed="true">Fibonacci</button>
+      <button aria-pressed="false">Greeting</button>
+      <button aria-pressed="false">Arrays</button>
+      <button aria-pressed="false">Pairs</button>
+      <button aria-pressed="false">Branch</button>
+      <button aria-pressed="false">Type error</button>
+    </div>
+    <section class="lab" aria-label="WACC compiler">
+      <div class="source">
+        <div class="toolbar">
+          <label for="editor">main.wacc</label>
+          <button id="reset">Reset</button>
+          <button id="compile" aria-keyshortcuts="Meta+Enter Control+Enter">Compile <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="editor">
+          <pre id="numbers" aria-hidden="true"></pre>
+          <pre id="mirror" aria-hidden="true"></pre>
+          <textarea id="editor" aria-describedby="hint" wrap="off" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off"></textarea>
+        </div>
+        <div class="bottom">
+          <span id="position"></span>
+          <span id="hint">Ctrl / ⌘ + Enter to compile</span>
+        </div>
+      </div>
+      <div class="output">
+        <div class="toolbar">
+          <button aria-pressed="true" aria-controls="assembly" id="arm">ARM</button>
+          <button aria-pressed="false" aria-controls="tree" id="ast" disabled>Syntax tree</button>
+          <button id="copy" disabled>Copy</button>
+          <a id="save" download="main.s" aria-label="Download ARM assembly" title="Download main.s" hidden>↓ .s</a>
+        </div>
+        <div class="results">
+          <div id="error" hidden>
+            <h2></h2>
+            <p></p>
+            <button id="jump"></button>
+          </div>
+          <pre id="assembly" tabindex="0" hidden aria-label="ARM assembly"></pre>
+          <div id="tree" hidden></div>
+        </div>
+        <div class="bottom">
+          <span id="status" role="status">Loading compiler</span>
+          <div id="sections" hidden><button id="data">.data</button><button id="text">.text</button></div>
+          <span id="count"></span>
+        </div>
+      </div>
+    </section>
+    <noscript>This compiler runs locally in your browser and needs JavaScript.</noscript>
+    <p class="note">Single-file programs only. The compiler runs in this tab and never executes the assembly.</p>
+  </main>
+  <footer>
+    <p>Built at Imperial College London by Sam Wood, Jan Matas, Andrea Janoscikova and Paul Balaji.</p>
+    <a href="https://github.com/paulbalaji/WACC/tree/master/src">Compiler source ↗</a>
+  </footer>
+</body>
+</html>
