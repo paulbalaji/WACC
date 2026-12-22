@@ -35,6 +35,6 @@ addModule("frontend/grammar/grammar", `
 `);
 bundle.push(read("worker.js"));
 fs.writeFileSync("dist/compiler.js", bundle.join("\n"));
-for (const file of ["index.html", "style.css", "app.js", "logo.svg", "_headers"]) {
+for (const file of ["index.html", "style.css", "app.js", "logo.svg", "share.png", "_headers"]) {
   fs.copyFileSync(file, "dist/" + file);
 }
