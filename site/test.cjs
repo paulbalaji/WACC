@@ -27,3 +27,13 @@ for (const [dir, stage] of [["valid", null], ["invalid/syntaxErr", "Syntax"], ["
     t.diagnostic(files.length + " programs");
   });
 }
+
+test("tree positions map back to source", () => {
+  let output;
+  const worker = { postMessage(message) { output = message; } };
+  worker.self = worker;
+  bundle.runInNewContext(worker);
+  worker.onmessage({ data: "begin\n  println 42\nend" });
+  const { line, column, offset } = output.tree.children[0].children[0].location;
+  assert.deepEqual([line, column, offset], [2, 11, 16]);
+});

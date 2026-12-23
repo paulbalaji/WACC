@@ -91,6 +91,7 @@ function highlight(target, text, pattern) {
 
 function position() {
   const cursor = editor.value.slice(0, editor.selectionStart).split("\n");
+  mirror.style.setProperty("--row", cursor.length - 1);
   get("position").textContent = "Ln " + cursor.length + ", Col " + (cursor.at(-1).length + 1);
 }
 function scrollEditor() {
@@ -114,6 +115,13 @@ function renderNode(node) {
     const value = document.createElement("span");
     value.textContent = JSON.stringify(node.value);
     label.append(value);
+  }
+  if (!branch && node.location) {
+    const jump = document.createElement("button");
+    jump.textContent = "L" + node.location.line + ":" + node.location.column;
+    jump.setAttribute("aria-label", "Go to " + node.kind + " at line " + node.location.line + ", column " + node.location.column);
+    jump.addEventListener("click", () => goToSource(node.location));
+    item.append(jump);
   }
   if (branch) {
     item.open = true;
@@ -247,13 +255,14 @@ get("compile").addEventListener("click", () => {
 });
 get("arm").addEventListener("click", () => showTree(false));
 get("ast").addEventListener("click", () => showTree(true));
-get("jump").addEventListener("click", () => {
-  const { line, column } = result.error;
+get("jump").addEventListener("click", () => goToSource(result.error));
+function goToSource({ line, column }) {
   const offset = editor.value.split("\n").slice(0, line - 1).join("\n").length + (line > 1 ? 1 : 0) + column - 1;
   editor.focus();
   editor.setSelectionRange(offset, offset + 1);
   editor.scrollTop = (line - 3) * parseFloat(getComputedStyle(editor).lineHeight);
-});
+  position();
+}
 copy.addEventListener("click", async () => {
   const snapshot = result;
   const asTree = !tree.hidden;

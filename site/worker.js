@@ -21,7 +21,7 @@ function snapshot(node) {
     if (typeof child?.visit === "function") children.push(snapshot(child));
   }
   const value = node.operator ?? node.identStr ?? node.str ?? node.ch ?? node.bool ?? node.num ?? node.depth;
-  return { kind: node.constructor.name.replace(/Node$/, ""), value, children };
+  return { kind: node.constructor.name.replace(/Node$/, ""), value, children, location: node.errorLocation };
 }
 
 self.onmessage = ({ data }) => {
