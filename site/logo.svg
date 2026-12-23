@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #a:target ~ .cursor { stroke-dasharray: 25 100; }
+      #b:target ~ .cursor { stroke-dasharray: 0 25 25 100; }
+      #c:target ~ .cursor { stroke-dasharray: 0 50 25 100; }
+      #d:target ~ .cursor { stroke-dasharray: 0 75 25 100; }
+    }
+  </style>
   <rect width="48" height="48" rx="8" fill="#ff582d"/>
   <path fill="none" stroke="#171a21" stroke-width="5" d="m8 11 8 26 8-23 8 23 8-26"/>
+  <g id="a"/><g id="b"/><g id="c"/><g id="d"/>
+  <path class="cursor" d="m8 11 8 26 8-23 8 23 8-26" fill="none" stroke="#fffefa" stroke-width="5" pathLength="100" stroke-dasharray="0 100"/>
 </svg>

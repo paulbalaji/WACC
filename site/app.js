@@ -133,6 +133,7 @@ function renderNode(node) {
 function showTree(visible) {
   get("arm").setAttribute("aria-pressed", String(!visible));
   get("ast").setAttribute("aria-pressed", String(visible));
+  if (visible && !tree.hasChildNodes()) tree.append(renderNode(result.tree));
   tree.hidden = !visible;
   assembly.hidden = visible || !result?.assembly;
   error.hidden = visible || !result?.error;
@@ -179,7 +180,7 @@ function finish(output) {
     highlight(assembly, output.assembly, arm);
     save.href = URL.createObjectURL(new Blob([output.assembly], { type: "text/plain" }));
   }
-  if (output.tree) tree.replaceChildren(renderNode(output.tree));
+  tree.replaceChildren();
   get("ast").disabled = !output.tree;
   showTree(!diagnostic && get("ast").getAttribute("aria-pressed") === "true");
   tree.scrollTop = error.scrollTop = 0;
@@ -281,3 +282,21 @@ copy.addEventListener("click", async () => {
   copyTimer = setTimeout(() => { copy.textContent = "Copy"; }, 1800);
 });
 select(0);
+
+// Play once on a visible tab. The unfragmented icon is the static fallback.
+window.addEventListener("load", () => {
+  const icon = document.querySelector('link[rel="icon"]');
+  const base = icon.href;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const frames = "abcd";
+  let next = 0;
+  function advance() {
+    if (document.hidden || motion.matches || next === frames.length) {
+      icon.href = base;
+      return;
+    }
+    icon.href = base + "#" + frames[next++];
+    setTimeout(advance, 180);
+  }
+  if (!document.hidden && !motion.matches) advance();
+}, { once: true });

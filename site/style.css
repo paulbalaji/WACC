@@ -96,7 +96,7 @@ h1 span { color: var(--accent) }
   text-align: right;
   padding-right: 16px;
   background: #f7f7f2;
-  color: #71767c;
+  color: var(--muted);
   user-select: none;
   overflow: hidden;
 }
@@ -149,7 +149,14 @@ h1 span { color: var(--accent) }
 .note, footer { color: var(--muted); font-size: 14px }
 .note { margin-top: 18px }
 footer { gap: 16px; margin-top: 38px; padding: 22px 0; border-top: 1px solid var(--line); flex-wrap: wrap }
-footer a { font: 13px var(--mono) }
+footer p { flex-basis: 100% }
+footer nav { gap: 18px; flex-wrap: wrap }
+footer nav a::before { content: "> "; color: #a83716 }
+footer a { font: 13px var(--mono); padding-block: 15px; color: var(--ink) }
+@media (pointer: coarse) {
+  #tree button { padding: 10px; }
+  #sections button { padding: 10px 7px; }
+}
 @media (max-width: 960px) {
   .toolbar, .bottom { padding: 0 10px; gap: 4px }
   .toolbar { font-size: 13px }
